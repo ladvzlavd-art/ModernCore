@@ -340,6 +340,14 @@ void WriteIniUtf8(bool onlyIfMissing)
 		                              "\r\nAutoDumpFrame=%u\r\n", g_cfg.autoDumpFrame);
 		if (extra > 0) n += extra;
 	}
+	if (n > 0 && (!g_cfg.compatRendererOpt || !g_cfg.compatRwMathOpt || !g_cfg.compatWorldBudget) &&
+	    static_cast<size_t>(n) + 160u < sizeof(buf)) {
+		const int extra = _snprintf_s(buf + n, sizeof(buf) - static_cast<size_t>(n), _TRUNCATE,
+		                              "\r\nCompatRendererOpt=%u\r\nCompatRwMathOpt=%u\r\nCompatWorldBudget=%u\r\n",
+		                              g_cfg.compatRendererOpt ? 1u : 0u, g_cfg.compatRwMathOpt ? 1u : 0u,
+		                              g_cfg.compatWorldBudget ? 1u : 0u);
+		if (extra > 0) n += extra;
+	}
 
 	DWORD written = 0;
 	WriteFile(hf, kUtf8Bom, sizeof(kUtf8Bom), &written, nullptr);
@@ -475,6 +483,9 @@ void LoadConfig()
 		g_cfg.serverFps = static_cast<int32_t>(sfVal);
 	}
 	g_cfg.autoDumpFrame     = static_cast<uint32_t>(GetPrivateProfileIntA("ModernCore", "AutoDumpFrame", 0, g_iniPath));
+	g_cfg.compatRendererOpt = getBool("CompatRendererOpt", 1);
+	g_cfg.compatRwMathOpt   = getBool("CompatRwMathOpt", 1);
+	g_cfg.compatWorldBudget = getBool("CompatWorldBudget", 1);
 	g_cfg.logEnabled        = getBool("LogEnabled", 1);
 	g_cfg.autoHitchReport   = getBool("AutoHitchReport", 1);
 	g_cfg.telemetry         = getBool("Telemetry", g_cfg.autoHitchReport ? 1 : 0);

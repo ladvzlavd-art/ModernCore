@@ -29,6 +29,9 @@ struct Config {
 	bool     occlusionOff         = true;  // Disable 2004 PS2 CPU software occlusion (-5-19% CPU in dense city)
 	bool     mathSse2             = true;  // SSE2 GTA:SA collision, CMatrix & Slerp/HAnim math (-15-20% Sim CPU)
 	bool     arizonaCpuOpt        = true;  // Arizona RP ONLY: MinGW SJLJ TEB TLS fast-path + main-thread WinAPI caches
+	bool     compatRendererOpt    = true;  // INI-only (CompatRendererOpt): CPU frustum/sector-scan replacements; 0 = vanilla scan (custom-map pop-in test)
+	bool     compatRwMathOpt      = true;  // INI-only (CompatRwMathOpt): RenderWare math hooks; 0 = vanilla
+	bool     compatWorldBudget    = true;  // INI-only (CompatWorldBudget): priority-budgeted CWorld::Process; 0 = vanilla
 	bool     hudEnabled           = true;  // M6 Telemetry HUD (HudToggleKey / /mc hud)
 	uint32_t hudToggleVk          = 0x7Bu; // VK_F12 default (configurable via HudToggleKey in ModernCore.ini)
 	char     hudToggleKeyName[16] = "F12";

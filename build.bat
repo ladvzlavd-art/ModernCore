@@ -50,4 +50,5 @@ link /nologo /DLL /LTCG /OPT:REF /OPT:ICF /INCREMENTAL:NO /OUT:"%OUT_ASI%" ^
 	delayimp.lib user32.lib gdi32.lib kernel32.lib advapi32.lib shell32.lib psapi.lib winmm.lib dxgi.lib d3d11.lib dxguid.lib d3dcompiler.lib winhttp.lib || exit /b 1
 
 copy /y "%OUT_ASI%" "build\ModernCore(tg @softik_inquisitor).asi" >nul || exit /b 1
+copy /y "%OUT_ASI%" "build\ModernCore-CyberRussia.asi" >nul || exit /b 1
 echo OK: "%OUT_ASI%"

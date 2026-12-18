@@ -291,8 +291,10 @@ void OnMainDeviceReady(mc::gfx::ProxyD3D11Device9 *dev)
 	mc::sim::InstallVehEnvMapCoeffCache();
 	mc::sim::InstallBeatInfoAndFxOpt();
 	mc::sim::InstallMathSse2();
-	mc::sim::InstallRendererOpt(dev->IsRetainedReady() && !dev->IsVirtualGpu());
-	mc::sim::InstallRwMathOpt();
+	if (mc::g_cfg.compatRendererOpt) mc::sim::InstallRendererOpt(dev->IsRetainedReady() && !dev->IsVirtualGpu());
+	else mc::LogInfo("RendererOpt: disabled by CompatRendererOpt=0 in ModernCore.ini");
+	if (mc::g_cfg.compatRwMathOpt) mc::sim::InstallRwMathOpt();
+	else mc::LogInfo("RwMathOpt: disabled by CompatRwMathOpt=0 in ModernCore.ini");
 	mc::sim::InstallArizonaSjljFast();
 	mc::sim::InstallArizonaApiCaches();
 	mc::sim::DecoupledLoop::Instance().InstallSampFpsLimitHook();
@@ -311,7 +313,8 @@ void OnMainDeviceReady(mc::gfx::ProxyD3D11Device9 *dev)
 		dev->SetDecoupledCallbacks(nullptr, &PublishSimViewToCamera, &IsMenuActiveBridge);
 	}
 	// Always install SubtickEngine on 1.0 US so /mc cbug works even with DecoupledTick=0, CameraInterp=0, or SimHz=0.
-	mc::sim::InstallWorldPriorityBudget();
+	if (mc::g_cfg.compatWorldBudget) mc::sim::InstallWorldPriorityBudget();
+	else mc::LogInfo("WorldPriorityBudget: disabled by CompatWorldBudget=0 in ModernCore.ini");
 	mc::sim::InstallSubtickEngine();
 }
 
